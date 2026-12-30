@@ -1,5 +1,5 @@
-import Overview from "@/components/console/views/Overview";
+import Game from "@/components/ctf/Game";
 
 export default function Home() {
-  return <Overview />;
+  return <Game />;
 }

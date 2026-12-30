@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Cv from "@/components/console/Cv";
+import Cv from "@/components/dossier/Cv";
 
 export const metadata: Metadata = {
   title: "CV",

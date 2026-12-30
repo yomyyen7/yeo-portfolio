@@ -1,26 +1,36 @@
-# Portfolio de Yomoyaha Yeo
+# Opération YEO — portfolio de Yomoyaha Yeo
 
-Portfolio de Yomoyaha Yeo, développeur logiciel en Master 1 Cybersécurité et Intelligence Artificielle à l'ESATIC (Abidjan), présenté comme la console d'un analyste : barre latérale, vues, dossiers de projets, chronologie et flux d'activité.
+Portfolio de Yomoyaha Yeo, développeur logiciel en Master 1 Cybersécurité et Intelligence Artificielle à l'ESATIC (Abidjan), présenté comme un CTF jouable dans le navigateur.
+
+Le visiteur se connecte au serveur fictif `yeo-srv` depuis un terminal. Cinq drapeaux y sont cachés, et chacun déverrouille une partie du dossier : profil, parcours, projets, compétences et contact. Un mode recruteur donne accès à tout le contenu sans jouer.
 
 **En ligne :** https://yeo-portfolio-theta.vercel.app
 
-## Vues
+## Les cinq missions
 
-| Vue | Contenu |
+| Mission | Notion de sécurité | Section déverrouillée |
+| --- | --- | --- |
+| 01 · Reconnaissance | Fichiers cachés | Profil |
+| 02 · Décodage | Base64 n'est pas un chiffrement | Parcours |
+| 03 · Secret oublié | Mot de passe resté dans l'historique Git | Projets |
+| 04 · Chiffrement | ROT13, un chiffrement par décalage | Compétences |
+| 05 · Accès root | Scan de ports | Contact |
+
+Aucune connaissance technique n'est nécessaire : la commande `hint` donne trois indices par mission, le dernier donnant la solution. Chaque indice coûte 50 points sur 200. La progression est enregistrée dans le navigateur.
+
+## Pages
+
+| Adresse | Contenu |
 | --- | --- |
-| Vue d'ensemble | Identité, indicateurs, dossiers récents, chronologie et activité GitHub |
-| Dossiers | Un dossier par projet : besoin, réalisation, technologies, code source |
-| Chronologie | Formation, projets et diplômes par année |
-| Compétences | Technologies reliées aux dossiers où elles ont servi |
-| Activité | Dépôts et événements publics, lus en direct depuis l'API GitHub |
-| Contact | Coordonnées et formulaire (ouvre la messagerie du visiteur) |
-| CV (`/cv`) | Feuille imprimable, enregistrable en PDF |
+| `/` | Le jeu : briefing, terminal, missions et dossier |
+| `/dossier` | Mode recruteur : tout le contenu, plus les dépôts GitHub lus en direct |
+| `/cv` | CV imprimable, enregistrable en PDF |
 
-Raccourcis : `Ctrl K` ouvre la recherche (vues, dossiers, actions), `Ctrl J` ouvre la console (`help`, `ls`, `cases`, `open <dossier>`, `lang fr|en`). Le site est en français et en anglais.
+Le site est en français et en anglais.
 
 ## Technologies
 
-Next.js 15 · React 19 · TypeScript · Three.js (`@react-three/fiber`, pour le globe de la vue d'ensemble) · Vercel
+Next.js 15 · React 19 · TypeScript · Vercel. Aucune bibliothèque de terminal : l'interpréteur de commandes et le système de fichiers virtuel sont écrits à la main dans `src/lib/ctf/`.
 
 ## Lancer le projet
 
@@ -33,9 +43,9 @@ Puis ouvrir http://localhost:3000.
 
 ## Modifier le contenu
 
-Tout le contenu (présentation, dossiers, compétences, chronologie) se trouve dans un seul fichier bilingue : `src/lib/data.ts`.
-
-Pour ajouter des captures d'écran à un dossier, placer les images dans `public/projects/` et renseigner le champ `images` du projet, par exemple `images: ["/projects/oxynova-1.png"]`.
+- Le contenu du dossier (présentation, projets, compétences, parcours) se trouve dans un seul fichier bilingue : `src/lib/data.ts`. Les fichiers du serveur fictif sont générés à partir de lui.
+- Les missions, les indices et les drapeaux sont dans `src/lib/ctf/missions.ts`.
+- Les commandes du terminal sont dans `src/lib/ctf/engine.ts`, l'arborescence dans `src/lib/ctf/fs.ts`.
 
 ## Déploiement
 
@@ -44,4 +54,5 @@ Le dépôt est relié à Vercel : chaque `git push` sur la branche `main` met le
 ## Versions précédentes
 
 - `yeoos-v1` : première version, en forme de système d'exploitation.
+- `console` : version en forme de console d'analyste, jamais mise en ligne.
 - Commit `8c5c4db` : version éditoriale sur fond clair.

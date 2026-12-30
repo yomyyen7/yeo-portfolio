@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { profile } from "@/lib/data";
-import { I18nProvider, useI18n } from "@/lib/i18n";
-import LangToggle from "./CvLangToggle";
+import { useI18n } from "@/lib/i18n";
+import LangToggle from "@/components/LangToggle";
 
-function CvSheet() {
+export default function Cv() {
   const { c, tr } = useI18n();
   return (
     <>
@@ -113,12 +113,3 @@ function CvSheet() {
     </>
   );
 }
-
-export default function Cv() {
-  return (
-    <I18nProvider>
-      <CvSheet />
-    </I18nProvider>
-  );
-}
-

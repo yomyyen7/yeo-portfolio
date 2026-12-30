@@ -1,30 +1,30 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import Shell from "@/components/console/Shell";
+import Providers from "@/components/Providers";
 import "./globals.css";
 
 const sans = Inter({ variable: "--font-sans", subsets: ["latin"] });
-const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500"] });
+const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500", "700"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yeo-portfolio-theta.vercel.app"),
-  title: { default: "Yomoyaha Yeo — Développeur logiciel", template: "%s — Yomoyaha Yeo" },
+  title: { default: "Yomoyaha Yeo — Opération YEO", template: "%s — Yomoyaha Yeo" },
   description:
-    "Portfolio de Yomoyaha Yeo, développeur logiciel en Master 1 Cybersécurité et Intelligence Artificielle à l'ESATIC (Abidjan) : dossiers de projets, chronologie, compétences, activité GitHub et contact.",
+    "Portfolio de Yomoyaha Yeo, développeur logiciel en Master 1 Cybersécurité et IA à l'ESATIC : infiltrez son serveur, capturez cinq drapeaux et déverrouillez son dossier. Mode recruteur disponible.",
   openGraph: {
-    title: "Yomoyaha Yeo — Développeur logiciel",
-    description: "Développeur logiciel, spécialisé en cybersécurité et en intelligence artificielle.",
+    title: "Opération YEO — un serveur, cinq drapeaux",
+    description: "Le portfolio de Yomoyaha Yeo, développeur en cybersécurité et IA, sous forme de CTF jouable dans le navigateur.",
     type: "website",
   },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0e1013" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b0d10" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr" className={`${sans.variable} ${mono.variable}`}>
       <body>
-        <Shell>{children}</Shell>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
