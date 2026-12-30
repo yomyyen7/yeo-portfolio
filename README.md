@@ -22,8 +22,12 @@ Aucune connaissance technique n'est nécessaire : la commande `hint` donne trois
 
 | Adresse | Contenu |
 | --- | --- |
-| `/` | Le jeu : briefing, terminal, missions et dossier |
-| `/dossier` | Mode recruteur : tout le contenu, plus les dépôts GitHub lus en direct |
+| `/` | Le jeu : écran titre (globe, photo pixelisée qui se révèle), terminal, missions, dossier, sons synthétisés désactivables |
+| `/dossier` | Mode recruteur : profil, chiffres clés, sommaire et rappel du jeu |
+| `/dossier/projets` et `/dossier/projets/<id>` | Les projets, une fiche par projet, et les dépôts GitHub lus en direct |
+| `/dossier/parcours` | Le parcours, classé par année |
+| `/dossier/competences` | Les compétences, reliées aux projets où elles ont servi |
+| `/dossier/contact` | Le contact |
 | `/cv` | CV imprimable, enregistrable en PDF |
 
 Le site est en français et en anglais.

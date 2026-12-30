@@ -253,44 +253,6 @@ kbd { font-family: var(--mono); font-size: 10.5px; padding: 1px 5px; border-radi
 .victory-skills { font-size: 12.5px; margin-bottom: 22px; }
 .victory-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 16px; }
 
-.toast {
-  position: fixed; top: 72px; left: 50%; z-index: 60; transform: translateX(-50%);
-  display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 12px; max-width: calc(100vw - 32px);
-  border: 1px solid rgba(61, 220, 151, 0.45); border-radius: 10px; background: #0f1a15;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); animation: toastIn 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
-}
-@keyframes toastIn { from { opacity: 0; transform: translate(-50%, -10px); } }
-.toast-flag { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); flex: none; }
-.toast b { display: block; font-size: 13px; color: var(--accent); }
-.toast span { font-size: 12.5px; color: var(--muted); }
-
-/* ── Briefing ────────────────────────────────────────── */
-.briefing {
-  position: fixed; inset: 0; z-index: 40; overflow: auto; display: flex; flex-direction: column;
-  background: var(--bg);
-}
-.briefing::before {
-  content: ""; position: fixed; inset: 0; pointer-events: none;
-  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px; opacity: 0.55;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
-}
-.briefing-top { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 20px 28px; }
-.briefing-box { position: relative; width: min(680px, 100%); margin: auto; padding: 24px 28px 56px; }
-.briefing-who { display: flex; align-items: center; gap: 12px; margin-bottom: 38px; }
-.briefing-who b { display: block; font-size: 14px; }
-.briefing-who span { font-size: 13px; }
-.briefing h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 650; margin: 14px 0 22px; }
-.briefing-lead { font-size: 17px; line-height: 1.6; color: #c9ced6; max-width: 56ch; }
-.briefing-note { margin-top: 12px; font-size: 14px; max-width: 56ch; }
-.briefing-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 14px; }
-.briefing-steps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 38px; padding-top: 22px; border-top: 1px solid var(--line); }
-.briefing-steps li { display: inline-flex; gap: 8px; align-items: center; padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px; font-size: 12.5px; color: var(--muted); background: var(--surface); }
-.briefing-steps li .mono { color: var(--faint); font-size: 11px; }
-.briefing-steps li.done { border-color: rgba(61, 220, 151, 0.4); color: var(--text); }
-.briefing-steps li.done .mono { color: var(--accent); }
-
 /* ── Contenu du dossier (jeu et mode recruteur) ─────── */
 .prose { display: grid; gap: 12px; color: #c9ced6; max-width: 68ch; }
 .sec-profile { display: grid; gap: 20px; }
@@ -400,7 +362,6 @@ kbd { font-family: var(--mono); font-size: 10.5px; padding: 1px 5px; border-radi
   .ctf-tabs button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 4px; border-radius: 8px; font-size: 13px; color: var(--muted); }
   .ctf-tabs button[aria-pressed="true"] { background: var(--surface-2); color: var(--text); }
   .badge { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 600; display: inline-grid; place-items: center; }
-  .toast { top: 62px; }
   .top-stats { margin-left: auto; min-width: 0; }
 
   .overlay { padding: 0; place-items: end stretch; }
@@ -412,11 +373,6 @@ kbd { font-family: var(--mono); font-size: 10.5px; padding: 1px 5px; border-radi
   .victory h2 { font-size: 26px; }
   .victory-stats dd { font-size: 18px; }
 
-  .briefing-top { padding: 16px 20px; }
-  .briefing-box { padding: 8px 20px 40px; margin-top: 0; }
-  .briefing-who { margin-bottom: 26px; }
-  .briefing-lead { font-size: 15.5px; }
-  .briefing-actions .btn { width: 100%; }
 
   .projects, .repos { grid-template-columns: 1fr; }
   .facts div, .skills > div, .contact-rows div { grid-template-columns: 1fr; gap: 4px; }
@@ -478,3 +434,7 @@ kbd { font-family: var(--mono); font-size: 10.5px; padding: 1px 5px; border-radi
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Toiles partagées (jeu et mode recruteur) */
+.globe { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pixel-photo { width: 100%; height: 100%; display: block; image-rendering: pixelated; }

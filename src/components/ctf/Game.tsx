@@ -10,7 +10,11 @@ import { useI18n } from "@/lib/i18n";
 import LangToggle from "@/components/LangToggle";
 import Terminal, { type TermLine } from "./Terminal";
 import { FlagMeter, IntelPanel, MissionPanel, Timer } from "./Panels";
-import { Briefing, Reader, Toast, Victory } from "./Overlays";
+import { Reader, Victory } from "./Overlays";
+import Title from "./Title";
+import Capture from "./Capture";
+import SoundToggle from "./SoundToggle";
+import { sfx } from "@/lib/sound";
 
 const STORAGE_KEY = "yeo-ctf-v1";
 const MAX_LINES = 400;
@@ -95,6 +99,8 @@ export default function Game() {
     const res = run(raw, state, lang);
     let out: Line[] = [echo, ...res.lines];
     let cleared = false;
+    const failed = res.lines.some((l) => l.parts.some((p) => p.tone === "err"));
+    if (!res.effects.some((fx) => fx.type === "captured")) (failed ? sfx.error : sfx.enter)();
     for (const fx of res.effects) {
       switch (fx.type) {
         case "clear":
@@ -116,13 +122,14 @@ export default function Game() {
           return;
         case "captured": {
           const section = SECTION_OF[fx.mission];
-          setToast({ key: Date.now(), mission: fx.mission });
+          sfx.flag();
+          later(() => setToast({ key: Date.now(), mission: fx.mission }), 250);
           setFresh(section);
           later(() => setFresh((f) => (f === section ? null : f)), 1600);
           break;
         }
         case "victory":
-          later(() => setVictory(true), 1100);
+          later(() => (sfx.victory(), setVictory(true)), 3000);
           break;
       }
     }
@@ -130,11 +137,7 @@ export default function Game() {
     setLines((prev) => (cleared ? [] : [...prev, ...tag(out)].slice(-MAX_LINES)));
   };
 
-  useEffect(() => {
-    if (!toast) return;
-    const id = window.setTimeout(() => setToast(null), 3400);
-    return () => window.clearTimeout(id);
-  }, [toast]);
+  const endCapture = useCallback(() => setToast(null), []);
 
   const openSection = (s: SectionId) => setReader(s);
 
@@ -167,6 +170,7 @@ export default function Game() {
           </div>
         </div>
         <div className="top-actions">
+          <SoundToggle />
           <LangToggle />
           <Link href="/dossier" className="btn small">
             <span className="hide-sm">{tr("Mode recruteur", "Recruiter mode")}</span>
@@ -185,7 +189,7 @@ export default function Game() {
             prompt={prompt(state)}
             onRun={execute}
             onComplete={(v) => complete(v, state, lang)}
-            inactive={!playing || Boolean(reader) || victory}
+            inactive={!playing || Boolean(reader) || victory || Boolean(toast)}
             quick={["help", "mission", "hint", "ls -a", "clear"]}
           />
         </section>
@@ -209,10 +213,10 @@ export default function Game() {
         ))}
       </nav>
 
-      {!playing && <Briefing state={state} onStart={start} onRestart={restart} />}
+      {!playing && <Title state={state} onStart={start} onRestart={restart} />}
       {reader && <Reader section={reader} state={state} onClose={() => setReader(null)} onGo={setReader} />}
       {victory && <Victory state={state} onClose={() => setVictory(false)} onRestart={restart} />}
-      {toast && <Toast key={toast.key} mission={toast.mission} />}
+      {toast && <Capture key={toast.key} mission={toast.mission} onDone={endCapture} />}
     </div>
   );
 }

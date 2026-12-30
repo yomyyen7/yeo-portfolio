@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Line } from "@/lib/ctf/engine";
 import { useI18n } from "@/lib/i18n";
+import { sfx } from "@/lib/sound";
 
 export type TermLine = Line & { id: number };
 
@@ -104,6 +105,7 @@ export default function Terminal({ lines, prompt, onRun, onComplete, inactive, q
             value={value}
             onChange={(e) => {
               setValue(e.target.value);
+              sfx.key();
               if (options.length) setOptions([]);
             }}
             onKeyDown={onKeyDown}
