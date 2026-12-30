@@ -176,7 +176,7 @@ export function IntelPanel({ state, onOpen, fresh }: { state: GameState; onOpen:
               >
                 <span className="intel-top">
                   <span className="mono dim">0{i + 1}</span>
-                  <b>{open ? <Scramble text={sectionLabel(s, lang)} play={fresh === s} /> : sectionLabel(s, lang)}</b>
+                  <b translate="no">{open ? <Scramble text={sectionLabel(s, lang)} play={fresh === s} /> : sectionLabel(s, lang)}</b>
                   <span className={`intel-state mono${open ? " ok" : ""}`}>{open ? tr("ouvert", "open") : tr("verrouillé", "locked")}</span>
                 </span>
                 {open ? (

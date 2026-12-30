@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Dossier from "@/components/dossier/Dossier";
+import "./dossier.css";
 
 export const metadata: Metadata = {
   title: "Dossier",

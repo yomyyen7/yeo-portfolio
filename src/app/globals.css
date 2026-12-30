@@ -358,20 +358,6 @@ kbd { font-family: var(--mono); font-size: 10.5px; padding: 1px 5px; border-radi
 .repo-meta { font-size: 12px; color: var(--faint); display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .lang-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
-/* ── Mode recruteur ──────────────────────────────────── */
-.dz-top { position: sticky; top: 0; z-index: 20; background: rgba(11, 13, 16, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.dz-top-in { max-width: 1040px; margin: 0 auto; height: 58px; padding: 0 24px; display: flex; align-items: center; gap: 28px; }
-.dz-nav { display: flex; gap: 22px; font-size: 13.5px; color: var(--muted); margin-left: auto; }
-.dz-nav a:hover { color: var(--text); }
-.dz-top .top-actions { margin-left: auto; }
-.dz-nav + .top-actions { margin-left: 0; }
-.dz-main { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-.dz-hero { display: grid; gap: 26px; padding: 64px 0 56px; border-bottom: 1px solid var(--line); }
-.dz-section { padding: 56px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
-.dz-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; }
-.dz-head h2 { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
-.dz-sub { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 36px 0 14px; }
-.dz-foot { max-width: 1040px; margin: 0 auto; padding: 28px 24px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13.5px; }
 
 /* ── Écrans moyens : le terminal passe au-dessus ─────── */
 @media (max-width: 1240px) {
@@ -441,11 +427,6 @@ kbd { font-family: var(--mono); font-size: 10.5px; padding: 1px 5px; border-radi
   .timeline li > div { grid-column: 2; grid-row: 2; }
   .profile-id { align-items: flex-start; }
 
-  .dz-top-in { padding: 0 16px; gap: 12px; }
-  .dz-main { padding: 0 16px; }
-  .dz-hero { padding: 40px 0; }
-  .dz-section { padding: 40px 0; }
-  .dz-foot { padding: 24px 16px 40px; }
 }
 
 /* ── CV ────────────────────────────────────────────── */
