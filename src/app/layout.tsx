@@ -8,11 +8,11 @@ const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weigh
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yeo-portfolio-theta.vercel.app"),
-  title: { default: "Yomoyaha Yeo — Opération YEO", template: "%s — Yomoyaha Yeo" },
+  title: { default: "Yomoyaha Yeo — Root Access", template: "%s — Yomoyaha Yeo" },
   description:
     "Portfolio de Yomoyaha Yeo, développeur logiciel en Master 1 Cybersécurité et IA à l'ESATIC : infiltrez son serveur, capturez cinq drapeaux et déverrouillez son dossier. Mode recruteur disponible.",
   openGraph: {
-    title: "Opération YEO — un serveur, cinq drapeaux",
+    title: "Root Access — un serveur, cinq drapeaux",
     description: "Le portfolio de Yomoyaha Yeo, développeur en cybersécurité et IA, sous forme de CTF jouable dans le navigateur.",
     type: "website",
   },

@@ -36,7 +36,9 @@
 
 .title-h1 { display: grid; margin: 14px 0 0; line-height: 0.86; font-weight: 800; letter-spacing: -0.04em; }
 .glitch { position: relative; display: inline-block; font-size: clamp(34px, min(5.4vw, 8.5vh), 74px); color: #dfe3e8; }
-.glitch.big { font-size: clamp(96px, min(17vw, 25vh), 230px); letter-spacing: -0.06em; background: linear-gradient(180deg, #b6ffd9 0%, var(--accent) 45%, #148a5a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 40px rgba(61, 220, 151, 0.25)); }
+.glitch.wide { font-size: clamp(30px, min(5vw, 7.5vh), 64px); letter-spacing: 0.32em; color: #dfe3e8; margin-top: 10px; font-weight: 700; }
+.glitch.wide .caret { color: var(--accent); letter-spacing: 0; }
+.glitch.big { font-size: clamp(96px, min(15.5vw, 24vh), 220px); letter-spacing: -0.06em; background: linear-gradient(180deg, #b6ffd9 0%, var(--accent) 45%, #148a5a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 40px rgba(61, 220, 151, 0.25)); }
 .glitch.big::before, .glitch.big::after {
   content: attr(data-text); position: absolute; inset: 0; background: inherit; -webkit-background-clip: text; background-clip: text; color: transparent; pointer-events: none;
 }
@@ -143,7 +145,8 @@
   .title-main { padding: 0 18px; }
   .title-right { width: 100%; margin-top: -20px; }
   .target-card { width: min(300px, calc(100vw - 36px)); }
-  .glitch.big { font-size: clamp(96px, 32vw, 150px); }
+  .glitch.big { font-size: clamp(88px, 28vw, 140px); }
+  .glitch.wide { letter-spacing: 0.22em; }
   .title-cta .btn { width: 100%; }
   .route { grid-template-columns: 1fr; gap: 8px; padding: 18px 18px 32px; }
   .route li:not(:last-child)::after { left: 17px; right: auto; top: 34px; width: 1px; height: 8px; background: var(--line-2); }

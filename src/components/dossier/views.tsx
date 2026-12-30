@@ -230,7 +230,7 @@ function GameBanner() {
           <Globe captured={n} label="yeo-srv" />
         </div>
         <div className="rx-game-text">
-          <p className="eyebrow accent">{tr("Opération YEO · le jeu", "Operation YEO · the game")}</p>
+          <p className="eyebrow accent">{tr("Root Access · le jeu", "Root Access · the game")}</p>
           <h2>{n === 5 ? tr("Vous avez déjà pris le serveur.", "You already own the server.") : tr("Ce dossier se mérite aussi.", "This file can also be earned.")}</h2>
           <p>
             {n === 5

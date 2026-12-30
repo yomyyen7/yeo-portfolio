@@ -152,7 +152,7 @@ export default function Game() {
         <Link href="/" className="brand" onClick={(e) => (e.preventDefault(), setPlaying(false))}>
           <span className="brand-mark" aria-hidden />
           <span>
-            <span className="hide-sm">{tr("Opération", "Operation")} </span>YEO
+            ROOT<span className="hide-sm"> ACCESS</span>
           </span>
         </Link>
         <span className="target mono dim hide-md">

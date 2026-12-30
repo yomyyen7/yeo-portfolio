@@ -247,11 +247,12 @@ export default function Globe({ captured = 0, label = "yeo-srv" }: { captured?: 
         g.font = "500 11px ui-monospace, Consolas, monospace";
         const text = `${label} · ${done ? "ROOT" : `${cap}/5`}`;
         const tw = g.measureText(text).width;
-        const lx = tx + 22;
+        const left = tx + 22 + tw + 16 > w;
+        const lx = left ? tx - 22 - tw - 14 : tx + 22;
         const ly = ty - 30;
         g.beginPath();
-        g.moveTo(tx + 6, ty - 6);
-        g.lineTo(lx, ly + 9);
+        g.moveTo(tx + (left ? -6 : 6), ty - 6);
+        g.lineTo(left ? lx + tw + 14 : lx, ly + 9);
         g.stroke();
         g.fillStyle = "rgba(11,13,16,0.85)";
         g.fillRect(lx, ly, tw + 14, 19);

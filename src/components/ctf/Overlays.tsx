@@ -98,10 +98,10 @@ export function Victory({ state, onClose, onRestart }: { state: GameState; onClo
   const lessons = getMissions(lang).map((m) => m.title);
   const [copied, setCopied] = useState(false);
   const time = formatDuration(duration);
-  const subject = tr(`Opération YEO : 5/5 drapeaux en ${time}`, `Operation YEO: 5/5 flags in ${time}`);
+  const subject = tr(`Root Access : 5/5 drapeaux en ${time}`, `Root Access: 5/5 flags in ${time}`);
   const body = tr(
-    `Bonjour Yomoyaha,\n\nJ'ai terminé Opération YEO : ${score}/${MAX_SCORE} points en ${time}, avec ${hints} indice(s)${state.bonus ? ", et j'ai trouvé le drapeau bonus" : ""}.\n\n`,
-    `Hello Yomoyaha,\n\nI finished Operation YEO: ${score}/${MAX_SCORE} points in ${time}, with ${hints} hint(s)${state.bonus ? ", and I found the bonus flag" : ""}.\n\n`
+    `Bonjour Yomoyaha,\n\nJ'ai terminé Root Access : ${score}/${MAX_SCORE} points en ${time}, avec ${hints} indice(s)${state.bonus ? ", et j'ai trouvé le drapeau bonus" : ""}.\n\n`,
+    `Hello Yomoyaha,\n\nI finished Root Access: ${score}/${MAX_SCORE} points in ${time}, with ${hints} hint(s)${state.bonus ? ", and I found the bonus flag" : ""}.\n\n`
   );
   const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   const share = tr(

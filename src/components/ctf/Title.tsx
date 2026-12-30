@@ -83,7 +83,7 @@ export default function Title({ state, onStart, onRestart }: { state: GameState;
         <span className="brand" translate="no">
           <span className="brand-mark" aria-hidden />
           <span>
-            {tr("OPÉRATION", "OPERATION")} <span className="accent">YEO</span>
+            ROOT <span className="accent">ACCESS</span>
           </span>
         </span>
         <span className="title-status hide-sm">
@@ -108,12 +108,13 @@ export default function Title({ state, onStart, onRestart }: { state: GameState;
           </pre>
 
           <p className="eyebrow accent">{tr("Mission de recrutement · niveau débutant", "Recruitment mission · beginner level")}</p>
-          <h1 className="title-h1" translate="no" aria-label={tr("Opération YEO", "Operation YEO")}>
-            <span className="glitch" data-text={tr("OPÉRATION", "OPERATION")} aria-hidden>
-              <Scramble text={tr("OPÉRATION", "OPERATION")} play />
+          <h1 className="title-h1" translate="no" aria-label="Root Access">
+            <span className="glitch big" data-text="ROOT" aria-hidden>
+              ROOT
             </span>
-            <span className="glitch big" data-text="YEO" aria-hidden>
-              YEO
+            <span className="glitch wide" aria-hidden>
+              <Scramble text="ACCESS" play />
+              <span className="caret">_</span>
             </span>
           </h1>
           <p className="title-tag">

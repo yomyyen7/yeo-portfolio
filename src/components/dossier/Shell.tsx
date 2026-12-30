@@ -81,7 +81,7 @@ export default function Shell({ children }: { children: ReactNode }) {
     { id: "cv", label: tr("Ouvrir le CV à imprimer", "Open the printable CV"), group: tr("Documents", "Documents"), run: () => router.push("/cv") },
     { id: "gh", label: "GitHub", group: tr("Liens", "Links"), hint: profile.githubUser, run: () => window.open(profile.github, "_blank", "noopener") },
     { id: "li", label: "LinkedIn", group: tr("Liens", "Links"), run: () => window.open(profile.linkedin, "_blank", "noopener") },
-    { id: "game", label: tr("Jouer à Opération YEO", "Play Operation YEO"), group: tr("Jeu", "Game"), run: () => router.push("/") },
+    { id: "game", label: tr("Jouer à Root Access", "Play Root Access"), group: tr("Jeu", "Game"), run: () => router.push("/") },
   ];
 
   return (
@@ -175,7 +175,7 @@ export function ChapterNav() {
       ) : (
         <Link href="/" className="rx-chap next spot game">
           <small>{tr("Et maintenant ?", "What now?")} →</small>
-          <b>{tr("Jouer à Opération YEO", "Play Operation YEO")}</b>
+          <b>{tr("Jouer à Root Access", "Play Root Access")}</b>
         </Link>
       )}
     </nav>
