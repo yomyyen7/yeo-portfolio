@@ -1,0 +1,10 @@
+# yeo-srv
+# Vous lisez robots.txt : c'est un bon réflexe de test d'intrusion.
+# Le drapeau bonus n'est pas ici. Il vous attend dans le terminal du jeu,
+# là où vivent les fichiers du site : /var/www.
+#
+# Reading robots.txt is a good pentest reflex. The bonus flag is not here:
+# it waits in the game terminal, where the site files live: /var/www.
+
+User-agent: *
+Allow: /

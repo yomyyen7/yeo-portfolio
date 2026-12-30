@@ -1,5 +1,5 @@
 import { getContent, profile, type Lang } from "@/lib/data";
-import { FLAGS, PASSWORD, type MissionId } from "./missions";
+import { BONUS_FLAG, FLAGS, PASSWORD, type MissionId } from "./missions";
 
 export type FileNode = { type: "file"; content: string; owner: string; /** Lire ce fichier (ou le décoder) révèle un drapeau. */ reveal?: MissionId };
 export type DirNode = { type: "dir"; children: Record<string, FsNode>; owner: string; /** Réservé à l'utilisateur yeo. */ restricted?: boolean };
@@ -118,6 +118,31 @@ function build(lang: Lang): DirNode {
     `${stamp} 08:41:55 ${HOST} sshd[990]: Accepted publickey for yeo from 10.0.0.2`,
   ].join("\n");
 
+  const robots = [
+    "User-agent: *",
+    "Disallow: /coulisses/",
+    L("# Rien d'intéressant là-dedans. Vraiment.", "# Nothing interesting in there. Really."),
+  ].join("\n");
+
+  const makingOf = [
+    L("COULISSES — comment ce portfolio est construit", "BEHIND THE SCENES — how this portfolio is built"),
+    "─".repeat(46),
+    L("Vous avez lu robots.txt : c'est l'un des premiers réflexes d'un test", "You read robots.txt: one of the first reflexes in a"),
+    L("d'intrusion web. Un fichier censé cacher un chemin le désigne en fait.", "web penetration test. A file meant to hide a path actually points to it."),
+    "",
+    L("- Le serveur que vous explorez n'existe pas : c'est un interpréteur de", "- The server you are exploring does not exist: it is a command"),
+    L("  commandes en TypeScript, avec un système de fichiers virtuel.", "  interpreter in TypeScript, with a virtual file system."),
+    L("- Le globe de l'écran titre est dessiné point par point sur un canvas 2D,", "- The title-screen globe is drawn dot by dot on a 2D canvas,"),
+    L("  sans bibliothèque 3D.", "  with no 3D library."),
+    L("- Les sons sont synthétisés avec Web Audio : aucun fichier audio.", "- Sounds are synthesized with Web Audio: no audio files."),
+    L("- La photo pixelisée est recalculée à chaque drapeau, dans le navigateur.", "- The pixelated photo is recomputed in the browser at every flag."),
+    L("- Tout le contenu vient d'un seul fichier bilingue ; le jeu et le mode", "- All content comes from a single bilingual file; the game and"),
+    L("  recruteur s'en servent tous les deux.", "  recruiter mode both read from it."),
+    "- Next.js, React, TypeScript. Code source : " + profile.repo,
+    "",
+    BONUS_FLAG,
+  ].join("\n");
+
   return dir({
     home: dir({
       guest: dir(
@@ -145,6 +170,10 @@ function build(lang: Lang): DirNode {
       yeo: dir({}, "yeo", true),
     }),
     var: dir({
+      www: dir({
+        "robots.txt": file(robots, "root"),
+        coulisses: dir({ "making-of.txt": file(makingOf, "root") }),
+      }),
       log: dir({
         "auth.log": file(authLog, "root"),
         "transmission.b64": file(toBase64(timeline), "root", "decode"),

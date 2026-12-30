@@ -35,6 +35,7 @@ function loadState(): GameState | null {
       hints: typeof s.hints === "object" && s.hints ? s.hints : {},
       startedAt: typeof s.startedAt === "number" ? s.startedAt : null,
       finishedAt: typeof s.finishedAt === "number" ? s.finishedAt : null,
+      bonus: s.bonus === true,
     };
   } catch {
     return null;
@@ -50,7 +51,7 @@ export default function Game() {
   const [lines, setLines] = useState<TermLine[]>([]);
   const [reader, setReader] = useState<SectionId | null>(null);
   const [victory, setVictory] = useState(false);
-  const [toast, setToast] = useState<{ key: number; mission: MissionId } | null>(null);
+  const [toast, setToast] = useState<{ key: number; mission: MissionId | "bonus" } | null>(null);
   const [fresh, setFresh] = useState<SectionId | null>(null);
   const [tab, setTab] = useState<Tab>("terminal");
   const nextId = useRef(0);
@@ -100,7 +101,7 @@ export default function Game() {
     let out: Line[] = [echo, ...res.lines];
     let cleared = false;
     const failed = res.lines.some((l) => l.parts.some((p) => p.tone === "err"));
-    if (!res.effects.some((fx) => fx.type === "captured")) (failed ? sfx.error : sfx.enter)();
+    if (!res.effects.some((fx) => fx.type === "captured" || fx.type === "bonus")) (failed ? sfx.error : sfx.enter)();
     for (const fx of res.effects) {
       switch (fx.type) {
         case "clear":
@@ -128,6 +129,10 @@ export default function Game() {
           later(() => setFresh((f) => (f === section ? null : f)), 1600);
           break;
         }
+        case "bonus":
+          sfx.flag();
+          later(() => setToast({ key: Date.now(), mission: "bonus" }), 250);
+          break;
         case "victory":
           later(() => (sfx.victory(), setVictory(true)), 3000);
           break;

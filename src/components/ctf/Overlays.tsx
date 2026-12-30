@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { profile } from "@/lib/data";
 import { hintsUsed, totalScore, type GameState } from "@/lib/ctf/engine";
 import { MAX_SCORE, MISSION_OF, SECTION_ORDER, getMissions, sectionLabel, FLAGS, type SectionId } from "@/lib/ctf/missions";
@@ -96,6 +96,23 @@ export function Victory({ state, onClose, onRestart }: { state: GameState; onClo
   const hints = hintsUsed(state);
   const score = totalScore(state);
   const lessons = getMissions(lang).map((m) => m.title);
+  const [copied, setCopied] = useState(false);
+  const time = formatDuration(duration);
+  const subject = tr(`Opération YEO : 5/5 drapeaux en ${time}`, `Operation YEO: 5/5 flags in ${time}`);
+  const body = tr(
+    `Bonjour Yomoyaha,\n\nJ'ai terminé Opération YEO : ${score}/${MAX_SCORE} points en ${time}, avec ${hints} indice(s)${state.bonus ? ", et j'ai trouvé le drapeau bonus" : ""}.\n\n`,
+    `Hello Yomoyaha,\n\nI finished Operation YEO: ${score}/${MAX_SCORE} points in ${time}, with ${hints} hint(s)${state.bonus ? ", and I found the bonus flag" : ""}.\n\n`
+  );
+  const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const share = tr(
+    `J'ai infiltré le serveur de Yomoyaha Yeo en ${time} : ${score}/${MAX_SCORE} points. À vous de jouer : ${profile.site}`,
+    `I broke into Yomoyaha Yeo's server in ${time}: ${score}/${MAX_SCORE} points. Your turn: ${profile.site}`
+  );
+  const copyShare = () =>
+    navigator.clipboard?.writeText(share).then(() => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    });
   return (
     <Modal label={tr("Mission accomplie", "Mission complete")} onClose={onClose} className="victory">
       <p className="eyebrow accent">{tr("Accès root obtenu", "Root access granted")}</p>
@@ -124,15 +141,20 @@ export function Victory({ state, onClose, onRestart }: { state: GameState; onClo
         </div>
       </dl>
       <p className="victory-skills dim">{lessons.join(" · ")}</p>
+      <p className={`victory-bonus${state.bonus ? " found" : ""}`}>
+        {state.bonus
+          ? tr("Drapeau bonus trouvé : vous avez visité les coulisses.", "Bonus flag found: you visited the backstage.")
+          : tr("Un drapeau bonus vous a échappé. Indice : les sites web ont souvent un robots.txt.", "A bonus flag slipped past you. Hint: websites often have a robots.txt.")}
+      </p>
       <div className="victory-actions">
-        <a className="btn primary" href={`mailto:${profile.email}`}>
-          {tr("Écrire à Yomoyaha", "Email Yomoyaha")}
+        <a className="btn primary" href={mailto}>
+          {tr("Écrire à Yomoyaha avec mon score", "Email Yomoyaha with my score")}
         </a>
+        <button type="button" className="btn" onClick={copyShare} aria-live="polite">
+          {copied ? tr("Texte copié", "Text copied") : tr("Copier mon résultat", "Copy my result")}
+        </button>
         <Link className="btn" href="/dossier">
           {tr("Dossier complet", "Full file")}
-        </Link>
-        <Link className="btn" href="/cv">
-          {tr("CV à imprimer", "Printable CV")}
         </Link>
       </div>
       <button type="button" className="text-btn dim" onClick={onRestart}>

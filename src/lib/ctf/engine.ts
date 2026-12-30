@@ -1,5 +1,7 @@
 import { profile, type Lang } from "@/lib/data";
 import {
+  BONUS_FILE,
+  BONUS_FLAG,
   FLAGS,
   MISSION_ORDER,
   PASSWORD,
@@ -27,9 +29,11 @@ export type GameState = {
   hints: Partial<Record<MissionId, number>>;
   startedAt: number | null;
   finishedAt: number | null;
+  /** Drapeau bonus trouvé (hors des cinq missions). */
+  bonus: boolean;
 };
 
-export const initialState = (): GameState => ({ cwd: HOME, user: "guest", captured: [], hints: {}, startedAt: null, finishedAt: null });
+export const initialState = (): GameState => ({ cwd: HOME, user: "guest", captured: [], hints: {}, startedAt: null, finishedAt: null, bonus: false });
 
 export type Effect =
   | { type: "clear" }
@@ -38,7 +42,8 @@ export type Effect =
   | { type: "lang"; lang: Lang }
   | { type: "reset" }
   | { type: "captured"; mission: MissionId }
-  | { type: "victory" };
+  | { type: "victory" }
+  | { type: "bonus" };
 
 export type Result = { lines: Line[]; state: GameState; effects: Effect[] };
 
@@ -183,6 +188,21 @@ function help(ctx: Ctx) {
   ctx.lines.push(ln(t("Tab complète les commandes et les fichiers ; ↑ et ↓ rappellent l'historique.", "Tab completes commands and files; ↑ and ↓ recall history."), "dim"));
 }
 
+function captureBonus(ctx: Ctx) {
+  const { t, state } = ctx;
+  if (state.bonus) {
+    ctx.lines.push(ln(t("Le drapeau bonus est déjà à vous.", "The bonus flag is already yours."), "dim"));
+    return;
+  }
+  state.bonus = true;
+  ctx.lines.push({
+    kind: "flag",
+    parts: [{ text: t("DRAPEAU BONUS", "BONUS FLAG"), tone: "flag" }, { text: "  ", tone: undefined }, { text: BONUS_FLAG, tone: "accent" }],
+  });
+  ctx.lines.push(ln(t("Hors des cinq missions, pour les curieux. Il apparaîtra sur votre écran de fin.", "Outside the five missions, for the curious. It will show on your final screen."), "dim"));
+  ctx.effects.push({ type: "bonus" });
+}
+
 function mission(ctx: Ctx) {
   const { t, state, lang } = ctx;
   const active = activeMission(state);
@@ -194,6 +214,12 @@ function mission(ctx: Ctx) {
   }
   if (!active) ctx.lines.push(ln(t("Toutes les missions sont terminées. Bravo.", "Every mission is complete. Well done."), "accent"));
   else ctx.lines.push(ln(t("Bloqué ? Tapez hint (−50 points par indice).", "Stuck? Type hint (−50 points per hint)."), "dim"));
+  ctx.lines.push(
+    parts(
+      { text: state.bonus ? "  [x] " : "  [?] ", tone: state.bonus ? "accent" : "dim" },
+      { text: state.bonus ? t("Drapeau bonus trouvé.", "Bonus flag found.") : t("Un drapeau bonus est caché quelque part. Pour les curieux.", "A bonus flag is hidden somewhere. For the curious."), tone: "dim" }
+    )
+  );
 }
 
 function hint(ctx: Ctx) {
@@ -278,6 +304,7 @@ function cat(ctx: Ctx, args: string[]) {
   ctx.lines.push(...colorFlags(f.text, tone));
   // Les fichiers encodés ne livrent leur drapeau qu'une fois décodés.
   if (f.reveal === "recon") capture(ctx, "recon");
+  if (path === BONUS_FILE) captureBonus(ctx);
   if (path.endsWith(".b64")) ctx.lines.push(ln(ctx.t("Ce texte est encodé en Base64. Il existe une commande pour le décoder.", "This text is Base64-encoded. There is a command to decode it."), "dim"));
   if (path.endsWith(".enc")) ctx.lines.push(ln(ctx.t("Texte illisible : les lettres semblent décalées. Essayez rot13.", "Unreadable text: the letters look shifted. Try rot13."), "dim"));
   if (path === `${NOTES_DIR}/config.env`)
@@ -410,7 +437,7 @@ function nmap(ctx: Ctx) {
     ln(`Starting Nmap scan on ${HOST} (${HOST_IP})`, "dim"),
     ln("PORT       STATE      SERVICE", "strong"),
     parts({ text: "22/tcp     filtered   ssh", tone: "dim" }),
-    parts({ text: "80/tcp     open       http       " }, { text: t("ce portfolio", "this portfolio"), tone: "dim" }),
+    parts({ text: "80/tcp     open       http       " }, { text: t("ce portfolio · /var/www", "this portfolio · /var/www"), tone: "dim" }),
     parts({ text: "443/tcp    open       https      " }, { text: t("ce portfolio", "this portfolio"), tone: "dim" }),
     parts({ text: "1337/tcp   open       ", tone: "warn" }, { text: "unknown", tone: "warn" }),
     ln("Nmap done: 1 IP address (1 host up) scanned in 0.42 s", "dim"),
@@ -441,7 +468,7 @@ function nc(ctx: Ctx, args: string[]) {
     return;
   }
   if (port === "80" || port === "443") {
-    ctx.lines.push(ln("HTTP/1.1 200 OK", "accent"), ln(t("Vous y êtes déjà : ce port sert le portfolio que vous êtes en train de lire.", "You are already here: this port serves the portfolio you are reading."), "dim"));
+    ctx.lines.push(ln("HTTP/1.1 200 OK", "accent"), ln(t("Vous y êtes déjà : ce port sert le portfolio que vous êtes en train de lire.", "You are already here: this port serves the portfolio you are reading."), "dim"), ln(t("Ses fichiers sont dans /var/www. Les sites web ont souvent un robots.txt…", "Its files live in /var/www. Websites often have a robots.txt…"), "dim"));
     return;
   }
   if (port === "22") {
@@ -480,6 +507,7 @@ function submit(ctx: Ctx, args: string[]) {
     ctx.lines.push(ln(ctx.t("usage : submit YEO{...}", "usage: submit YEO{...}"), "err"));
     return;
   }
+  if (flag === BONUS_FLAG) return captureBonus(ctx);
   const mission = MISSION_ORDER.find((m) => FLAGS[m] === flag);
   if (!mission) {
     ctx.lines.push(ln(ctx.t("Drapeau invalide.", "Invalid flag."), "err"));
@@ -585,7 +613,7 @@ function exec(ctx: Ctx, argv: string[], stdin?: Stdin) {
       return submit(ctx, args);
     case "score": {
       const s = totalScore(state);
-      return void ctx.lines.push(ln(t(`Score : ${s} points · ${state.captured.length}/5 drapeaux · ${hintsUsed(state)} indice(s)`, `Score: ${s} points · ${state.captured.length}/5 flags · ${hintsUsed(state)} hint(s)`)));
+      return void ctx.lines.push(ln(t(`Score : ${s} points · ${state.captured.length}/5 drapeaux · ${hintsUsed(state)} indice(s)`, `Score: ${s} points · ${state.captured.length}/5 flags · ${hintsUsed(state)} hint(s)`) + (state.bonus ? t(" · bonus trouvé", " · bonus found") : "")));
     }
     case "lang": {
       const l = args[0];
@@ -698,9 +726,11 @@ export function welcome(lang: Lang, resumed: GameState | null): Line[] {
       gap(),
     ];
   }
+  const hour = new Date().toLocaleTimeString(lang === "fr" ? "fr-FR" : "en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Abidjan" });
   return [
     ln(`ssh guest@${HOST} (${HOST_IP})`, "dim"),
     ln(t("Connexion établie. Accès invité.", "Connection established. Guest access."), "dim"),
+    ln(t(`Il est ${hour} à Abidjan. Le serveur, lui, ne dort jamais.`, `It is ${hour} in Abidjan. The server never sleeps.`), "dim"),
     gap(),
     ln(t(`Bienvenue sur ${HOST}, le serveur personnel de ${profile.name}.`, `Welcome to ${HOST}, ${profile.name}'s personal server.`), "strong"),
     ln(t("Cinq drapeaux sont cachés sur cette machine. Chacun déverrouille une partie de son dossier.", "Five flags are hidden on this machine. Each one unlocks part of their file.")),

@@ -32,6 +32,10 @@ export const FLAGS: Record<MissionId, string> = {
   root: "YEO{r00t_4cc3ss_gr4nt3d}",
 };
 
+/** Drapeau bonus, hors des cinq missions : pour les curieux qui lisent robots.txt. */
+export const BONUS_FLAG = "YEO{cur10s1ty_1s_4_sk1ll}";
+export const BONUS_FILE = "/var/www/coulisses/making-of.txt";
+
 /** Mot de passe oublié dans l'historique Git de ~/notes. */
 export const PASSWORD = "oxynova2026";
 

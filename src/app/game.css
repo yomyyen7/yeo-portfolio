@@ -166,3 +166,13 @@
   .ctf-top { gap: 8px; }
   .ctf-top .top-stats { gap: 10px; }
 }
+
+/* Drapeau bonus : même mise en scène, en ambre */
+.capture.bonus { background: radial-gradient(circle at center, rgba(40, 28, 6, 0.9), rgba(5, 7, 9, 0.94)); }
+.capture.bonus .capture-ring { border-color: var(--warn); }
+.capture.bonus .capture-count, .capture.bonus .capture-flag { color: var(--warn); }
+.capture.bonus .capture-flag { border-color: rgba(232, 176, 75, 0.5); background: rgba(232, 176, 75, 0.06); }
+.capture.bonus .capture-title { color: #fff6e3; text-shadow: 0 0 40px rgba(232, 176, 75, 0.55); }
+
+.victory-bonus { font-size: 13px; color: var(--muted); margin: -10px auto 20px; padding: 8px 12px; border: 1px dashed var(--line-2); border-radius: 8px; max-width: 46ch; }
+.victory-bonus.found { color: var(--warn); border-color: rgba(232, 176, 75, 0.45); border-style: solid; }
